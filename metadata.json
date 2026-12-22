@@ -1,0 +1,6 @@
+{
+  "name": "SOLÉRA — Private Island Resort",
+  "description": "A world apart. A place of your own. Private island sanctuary and interactive 3D architectural experience in the Maldives.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

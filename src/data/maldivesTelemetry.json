@@ -1,0 +1,24 @@
+{
+  "location": {
+    "name": "Baa Atoll · Maldives",
+    "coordinates": "04°10′N 73°30′E",
+    "timezone": "Indian/Maldives"
+  },
+  "baseline": {
+    "seaTempC": 29,
+    "waveHeightM": 0.4,
+    "windKmh": 14,
+    "humidityPct": 76,
+    "uvPeak": 8
+  },
+  "diurnalProfile": [
+    { "hour": 0, "tempC": 27, "condition": "Clear night", "code": 0, "tideM": 0.18 },
+    { "hour": 3, "tempC": 27, "condition": "Calm starlight", "code": 0, "tideM": -0.14 },
+    { "hour": 6, "tempC": 28, "condition": "Clear dawn", "code": 1, "tideM": -0.26 },
+    { "hour": 9, "tempC": 30, "condition": "Clear sky", "code": 0, "tideM": 0.08 },
+    { "hour": 12, "tempC": 31, "condition": "Sunlit lagoon", "code": 0, "tideM": 0.36 },
+    { "hour": 15, "tempC": 30, "condition": "Mostly clear", "code": 1, "tideM": 0.24 },
+    { "hour": 18, "tempC": 29, "condition": "Golden breeze", "code": 2, "tideM": -0.09 },
+    { "hour": 21, "tempC": 28, "condition": "Warm night", "code": 1, "tideM": 0.12 }
+  ]
+}

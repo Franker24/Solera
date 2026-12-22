@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOLÉRA — Private Island Resort</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--iv:#F5F2EA;--sd:#D8CDBA;--lg:#789C91;--pm:#183D35;--bz:#9A835E;--ease:cubic-bezier(.22,.61,.36,1);--g:clamp(20px,4vw,64px);--serif:'Cormorant Garamond',Georgia,serif;--sans:'Manrope',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--iv);color:var(--pm);font:400 16px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--bz);outline-offset:3px}
+.im{background:var(--i) center/cover no-repeat,linear-gradient(135deg,#789C91,#183D35)}
+.sec{padding:clamp(96px,14vw,190px) var(--g);position:relative}
+.dark{background:var(--pm);color:var(--iv)}.sand{background:var(--sd)}
+.wrap{max-width:1440px;margin:0 auto}
+.eyebrow{font:600 11px/1.4 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--bz);display:block;margin-bottom:28px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1}
+h2{font-size:clamp(44px,7vw,108px);letter-spacing:-.015em}
+h2 em,h1 em{font-style:italic}
+.lead{font-weight:300;font-size:clamp(18px,1.5vw,21px);line-height:1.7;max-width:46ch}
+.tide{display:block;height:1px;background:var(--bz);opacity:.6;width:72px;margin:28px 0}
+.btn{display:inline-flex;align-items:center;height:52px;padding:0 32px;background:var(--pm);color:var(--iv);border:1px solid var(--pm);font:600 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;position:relative;overflow:hidden;transition:color .5s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;background:var(--lg);transform:translateX(-101%);transition:transform .6s var(--ease)}
+.btn:hover::before{transform:none}.btn span{position:relative}
+.btn.ghost{background:transparent;color:var(--iv);border-color:rgba(245,242,234,.7)}
+.btn.ghost:hover{color:var(--pm)}.btn.ghost::before{background:var(--iv)}
+.link{font:600 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid var(--bz);padding-bottom:6px;display:inline-block;transition:letter-spacing .4s var(--ease)}
+.link:hover{letter-spacing:.28em}
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;height:88px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 var(--g);color:var(--iv);transition:background .5s,height .5s,color .5s,transform .5s var(--ease),border-color .5s;border-bottom:1px solid transparent}
+header.sc{background:var(--iv);color:var(--pm);height:64px;border-color:rgba(24,61,53,.16)}
+header.hide{transform:translateY(-100%)}
+.logo{font:500 24px var(--serif);letter-spacing:.28em}
+nav.d{display:flex;gap:40px}
+nav.d a{font:500 12px var(--sans);letter-spacing:.18em;text-transform:uppercase;position:relative;padding:6px 0}
+nav.d a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--bz);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+nav.d a:hover::after{transform:none}
+.hr{justify-self:end;display:flex;gap:20px;align-items:center}
+.enq{height:40px;padding:0 22px;border:1px solid currentColor;display:inline-flex;align-items:center;font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;transition:background .4s,color .4s}
+.enq:hover{background:var(--iv);color:var(--pm)}header.sc .enq:hover{background:var(--pm);color:var(--iv)}
+.burger{display:none;background:none;border:0;font:600 11px var(--sans);letter-spacing:.2em;cursor:pointer}
+#menu{position:fixed;inset:0;z-index:60;background:var(--pm);color:var(--iv);padding:100px var(--g) 40px;display:flex;flex-direction:column;justify-content:center;gap:8px;transform:translateY(-100%);transition:transform .7s var(--ease);visibility:hidden}
+#menu.open{transform:none;visibility:visible}
+#menu a{font:400 clamp(40px,11vw,64px)/1.15 var(--serif);opacity:0;transform:translateY(20px);transition:.6s var(--ease)}
+#menu.open a{opacity:1;transform:none}
+#menu.open a:nth-child(2){transition-delay:.07s}#menu.open a:nth-child(3){transition-delay:.14s}#menu.open a:nth-child(4){transition-delay:.21s}#menu.open a:nth-child(5){transition-delay:.28s}
+#menu .x{position:absolute;top:28px;right:var(--g);background:none;border:0;color:var(--iv);font:600 11px var(--sans);letter-spacing:.2em;cursor:pointer}
+/* hero */
+#arrival{height:100svh;min-height:640px;position:relative;overflow:hidden;color:var(--iv);display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--g) 72px;background:var(--pm)}
+.hbg{position:absolute;inset:-6% 0;--i:url(https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=2200&q=80);will-change:transform}
+#arrival::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,61,53,.35),rgba(24,61,53,.1) 40%,rgba(24,61,53,.6))}
+.curtain{position:absolute;inset:0;background:var(--iv);z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--pm);text-align:center}
+.curtain .w{font:400 clamp(56px,11vw,168px)/.95 var(--serif);letter-spacing:.14em;overflow:hidden;padding:0 0 .08em .14em}
+.curtain .w span{display:inline-block}
+.curtain .t{font:italic 400 clamp(18px,2vw,26px) var(--serif);margin-top:24px}
+.curtain .tide{margin:28px auto 0}
+.hc{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.hc h1{font-size:clamp(56px,10vw,160px);letter-spacing:.1em;margin-left:-.04em}
+.hc p{font:italic 400 clamp(20px,2.2vw,30px) var(--serif);margin-top:16px}
+.scroll{position:absolute;right:var(--g);bottom:72px;z-index:2;writing-mode:vertical-rl;font:600 10px var(--sans);letter-spacing:.3em;display:flex;align-items:center;gap:14px}
+.scroll i{width:1px;height:64px;background:var(--iv);transform-origin:top;animation:sl 2.4s var(--ease) infinite}
+@keyframes sl{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.hc .cta{align-self:flex-end}
+/* escape */
+.esc{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:start}
+.esc .tx{grid-column:1/6}.esc .pano{grid-column:6/13;margin-right:calc(var(--g)*-1);height:clamp(300px,34vw,520px);overflow:hidden;position:relative}
+.esc .pano .im{position:absolute;inset:-8% 0;--i:url(https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2000&q=80)}
+.esc .sm{grid-column:3/6;grid-row:2;margin-top:-40px;aspect-ratio:4/5;overflow:hidden;position:relative;border:10px solid var(--iv)}
+.esc .sm .im{position:absolute;inset:-6% 0;--i:url(https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&fit=crop&w=900&q=80)}
+.esc .note{grid-column:7/12;grid-row:2;padding-top:24px;color:rgba(24,61,53,.75)}
+/* island */
+.isl{display:grid;grid-template-columns:1.7fr 1fr;gap:clamp(24px,4vw,64px);margin-top:56px;align-items:stretch}
+.map{position:relative;background:#0f2e28;overflow:hidden;border:1px solid rgba(245,242,234,.15);aspect-ratio:800/540}
+.map svg{width:100%;height:100%;display:block}
+.hs{cursor:pointer}.hs .ring{fill:none;stroke:#F5F2EA;stroke-width:1;transform-box:fill-box;transform-origin:center;animation:pr 3.2s var(--ease) infinite}
+@keyframes pr{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+.hs .dot{fill:var(--iv);transition:fill .3s,r .3s}.hs.on .dot,.hs:hover .dot{fill:var(--bz)}
+.hs text{fill:#F5F2EA;font:600 10px var(--sans);letter-spacing:.14em;opacity:.0;transition:opacity .3s;pointer-events:none}
+.hs.on text,.hs:hover text,.hs:focus text{opacity:1}
+.mapnote{position:absolute;left:14px;bottom:10px;font:500 10px var(--sans);letter-spacing:.12em;opacity:.55}
+.panel{display:flex;flex-direction:column;gap:20px}
+.panel .ph{aspect-ratio:16/10;position:relative;overflow:hidden}
+.panel .ph .im{position:absolute;inset:0;transition:opacity .6s}
+.panel h3{font-size:clamp(34px,3.4vw,52px)}
+.zl{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.zl button{background:none;border:1px solid rgba(245,242,234,.3);color:var(--iv);padding:8px 14px;font:500 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:.3s}
+.zl button.on,.zl button:hover{background:var(--iv);color:var(--pm)}
+#pd{opacity:.8;font-weight:300}
+/* sanctuaries */
+.tabs{display:flex;gap:32px;margin:48px 0 40px;flex-wrap:wrap}
+.tabs button{background:none;border:0;border-bottom:1px solid transparent;font:400 clamp(24px,2.6vw,38px) var(--serif);color:rgba(24,61,53,.45);cursor:pointer;padding-bottom:6px;transition:.4s}
+.tabs button.on{color:var(--pm);border-color:var(--bz)}
+.gal{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(24px,4vw,64px);align-items:end}
+.gimg{aspect-ratio:4/3;position:relative;overflow:hidden;border-radius:300px 300px 0 0/200px 200px 0 0}
+.gimg .im{position:absolute;inset:0;transition:opacity .7s var(--ease),transform 1.4s var(--ease)}
+.gimg .im.out{opacity:0;transform:scale(1.06)}
+.spec{border-top:1px solid rgba(24,61,53,.2);margin:28px 0}
+.spec div{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid rgba(24,61,53,.2);font-size:15px}
+.spec b{font-weight:600;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.gnav{display:flex;gap:12px;align-items:center;margin-top:32px}
+.gnav button{width:48px;height:48px;border:1px solid var(--pm);background:none;cursor:pointer;font-size:18px;transition:.3s}
+.gnav button:hover{background:var(--pm);color:var(--iv)}
+.gnav span{font:500 12px var(--sans);letter-spacing:.2em;margin-left:12px}
+.gtx{transition:opacity .4s}
+/* beyond */
+.ex{margin-top:64px;border-top:1px solid rgba(24,61,53,.3)}
+.ex a{display:grid;grid-template-columns:64px 1fr auto;gap:24px;align-items:center;padding:34px 0;border-bottom:1px solid rgba(24,61,53,.3);position:relative;transition:padding .5s var(--ease)}
+.ex a:hover{padding-left:20px}
+.ex .n{font:italic 400 28px var(--serif);color:var(--bz)}
+.ex h3{font-size:clamp(34px,5vw,76px)}
+.ex p{max-width:30ch;font-size:15px;text-align:right}
+#pv{position:fixed;width:300px;height:380px;pointer-events:none;z-index:40;opacity:0;transform:translate(-50%,-50%) scale(.9);transition:opacity .4s,transform .4s var(--ease);overflow:hidden}
+#pv.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.exm{display:none;aspect-ratio:16/9;margin-top:20px}
+/* rhythm */
+#rhythm{height:400vh;padding:0;position:relative}
+.stick{position:sticky;top:0;height:100svh;overflow:hidden;color:var(--iv);display:flex;align-items:flex-end;padding:0 var(--g) 88px}
+.stick .im{position:absolute;inset:0;opacity:0;transition:opacity 1.2s var(--ease)}.stick .im.on{opacity:1}
+.tint{position:absolute;inset:0;transition:background 1.2s}
+.rc{position:relative;z-index:2;width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.rc h2{font-size:clamp(56px,10vw,150px)}
+.rc p{max-width:36ch;font-weight:300;margin-top:20px}
+.rt{position:absolute;top:120px;left:var(--g);z-index:2}
+.dots{display:flex;gap:12px;flex-wrap:wrap}
+.dots button{background:none;border:1px solid rgba(245,242,234,.5);color:var(--iv);padding:10px 18px;font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:.3s}
+.dots button.on{background:var(--iv);color:var(--pm)}
+.clock{width:120px;height:60px;margin-bottom:12px}
+/* philosophy */
+.phi{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);margin-top:64px;align-items:start}
+.pr{padding:36px 0;border-top:1px solid rgba(245,242,234,.2)}
+.pr h3{font-size:clamp(28px,3vw,44px);margin-bottom:12px}.pr p{opacity:.75;font-weight:300;max-width:44ch}
+.pimg{position:sticky;top:110px;aspect-ratio:4/5;overflow:hidden}
+.pimg .im{position:absolute;inset:0;transition:opacity .8s}
+/* form */
+.fm{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(32px,7vw,120px)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:28px 32px}
+.f{position:relative}.f.w{grid-column:1/-1}
+.f label{font:600 10px var(--sans);letter-spacing:.22em;text-transform:uppercase;display:block;opacity:.7}
+.f input,.f select,.f textarea{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(24,61,53,.35);padding:10px 0;font-size:17px;border-radius:0;outline:0;resize:vertical}
+.f::after{content:"";position:absolute;left:0;bottom:22px;height:1px;width:100%;background:var(--bz);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease);pointer-events:none}
+.f:focus-within::after{transform:none}
+.f .er{font-size:13px;color:#8A4B3C;min-height:20px;display:block;padding-top:4px}
+.f.bad input,.f.bad select{border-color:#8A4B3C}
+.gs{display:flex;align-items:center;gap:20px;padding:8px 0}
+.gs button{width:36px;height:36px;border:1px solid var(--pm);background:none;cursor:pointer;font-size:18px}
+.gs output{font:400 28px var(--serif);min-width:28px;text-align:center}
+#ok{display:none;border-top:1px solid var(--bz);padding-top:32px}
+#ok h3{font-size:clamp(36px,4vw,60px)}
+.sub{grid-column:1/-1}.sub .btn[disabled]{opacity:.6;cursor:wait}
+/* footer */
+footer{background:var(--pm);color:var(--iv);padding:96px var(--g) 36px;border-top:1px solid rgba(245,242,234,.12)}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+.fg .logo{font-size:clamp(32px,4vw,52px)}
+.fg h4{font:600 10px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--bz);margin-bottom:18px}
+.fg li{list-style:none;font-size:15px;opacity:.8;margin-bottom:8px}
+.fg a:hover{color:var(--sd)}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:72px;padding-top:24px;border-top:1px solid rgba(245,242,234,.12);font-size:12px;opacity:.55}
+/* reveals */
+.js .rv{opacity:0;transform:translateY(28px)}
+@media(max-width:900px){
+ nav.d,.hr .enq.dk{display:none}.burger{display:block}header{grid-template-columns:1fr auto}
+ .esc,.isl,.gal,.phi,.fm,.fg{grid-template-columns:1fr}
+ .esc .tx,.esc .pano,.esc .sm,.esc .note{grid-column:1;grid-row:auto}.esc .pano{margin-right:calc(var(--g)*-1)}.esc .sm{margin-top:0;width:70%}
+ .ex a{grid-template-columns:40px 1fr}.ex p{display:none}.exm{display:block}.ex a{padding:26px 0;grid-template-columns:40px 1fr}
+ .ex a:hover{padding-left:0}.exw{display:block}
+ .scroll{display:none}.pimg{position:relative;top:0}form{grid-template-columns:1fr}
+ .panel{order:2}.rt{top:96px}
+}
+.ex .exm{grid-column:1/-1}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header id="hd">
+  <a href="#arrival" class="logo" aria-label="SOLÉRA">SOLÉRA</a>
+  <nav class="d" aria-label="Main"><a href="#island">The Island</a><a href="#sanctuaries">Sanctuaries</a><a href="#beyond">Experiences</a><a href="#philosophy">Philosophy</a></nav>
+  <div class="hr"><a class="enq" href="#escape">Enquire</a><button class="burger" id="bg" aria-expanded="false" aria-controls="menu">MENU</button></div>
+</header>
+<div id="menu" role="dialog" aria-label="Menu">
+  <button class="x" id="mx">CLOSE</button>
+  <a href="#island">The Island</a><a href="#sanctuaries">Sanctuaries</a><a href="#beyond">Experiences</a><a href="#philosophy">Philosophy</a><a href="#escape">Enquire</a>
+</div>
+
+<main>
+<section id="arrival">
+  <div class="hbg im" id="hbg"></div>
+  <div class="curtain" id="cur" aria-hidden="true"><div class="w" id="cw"></div><span class="tide"></span><div class="t">A world apart. A place of your own.</div></div>
+  <div class="hc">
+    <div><h1>SOLÉRA</h1><p>A world apart. A place of your own.</p></div>
+    <a class="btn ghost cta" href="#island"><span>Discover the island</span></a>
+  </div>
+  <div class="scroll" aria-hidden="true">SCROLL<i></i></div>
+</section>
+
+<section id="escape-art" class="sec">
+  <div class="wrap esc">
+    <div class="tx rv">
+      <span class="eyebrow">The Art of Escape</span>
+      <h2>Leave the world <em>behind</em></h2>
+      <span class="tide"></span>
+      <p class="lead">Una isla, una laguna y nadie más. SOLÉRA reúne unas pocas residencias entre el arrecife y la palmeras, con el ritmo que marca el mar.</p>
+    </div>
+    <div class="pano rv"><div class="im px" data-s="8"></div></div>
+    <div class="sm rv"><div class="im px" data-s="-5"></div></div>
+    <p class="note rv">Cada villa mira al agua y no a otra villa. Se llega en lancha, se camina descalzo y el día se ordena según la luz. <br><br><a class="link" href="#island">Explore the island</a></p>
+  </div>
+</section>
+
+<section id="island" class="sec dark">
+  <div class="wrap">
+    <span class="eyebrow rv">Discover the Island</span>
+    <h2 class="rv">Seis lugares, una <em>laguna</em></h2>
+    <div class="isl">
+      <div class="map rv">
+        <svg viewBox="0 0 800 540" role="img" aria-label="Mapa ilustrado de la isla con seis zonas seleccionables" id="svg">
+          <defs>
+            <radialGradient id="lag" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#9cc5b8"/><stop offset=".55" stop-color="#5f8f84"/><stop offset="1" stop-color="#1c4a42"/></radialGradient>
+            <radialGradient id="sea" cx="50%" cy="50%" r="75%"><stop offset="0" stop-color="#1a4a41"/><stop offset="1" stop-color="#0c2722"/></radialGradient>
+            <linearGradient id="sand" x1="0" x2="1"><stop offset="0" stop-color="#EDE4D0"/><stop offset="1" stop-color="#D8CDBA"/></linearGradient>
+            <filter id="bl"><feGaussianBlur stdDeviation="6"/></filter>
+          </defs>
+          <rect width="800" height="540" fill="url(#sea)"/>
+          <g fill="none" stroke="#F5F2EA" stroke-opacity=".08"><ellipse cx="400" cy="270" rx="380" ry="250"/><ellipse cx="400" cy="270" rx="330" ry="215"/></g>
+          <ellipse cx="400" cy="272" rx="310" ry="196" fill="url(#lag)"/>
+          <ellipse cx="400" cy="272" rx="310" ry="196" fill="none" stroke="#F5F2EA" stroke-opacity=".35" stroke-dasharray="2 7"/>
+          <path d="M215 285c-20-60 25-115 105-135s150-30 215-5 95 75 60 130-110 80-200 85-165-5-180-75z" fill="#0d2e27" opacity=".5" filter="url(#bl)" transform="translate(6 12)"/>
+          <path d="M215 285c-20-60 25-115 105-135s150-30 215-5 95 75 60 130-110 80-200 85-165-5-180-75z" fill="url(#sand)"/>
+          <path d="M245 280c-10-42 30-85 90-100s130-20 180 0 70 55 45 95-95 58-165 62-140-5-150-57z" fill="#2f6b57"/>
+          <path d="M285 270c0-30 40-55 85-58s100 5 120 28-20 50-80 58-125-2-125-28z" fill="#245a49"/>
+          <g fill="#183D35" opacity=".55"><circle cx="300" cy="232" r="9"/><circle cx="330" cy="215" r="11"/><circle cx="470" cy="215" r="10"/><circle cx="510" cy="245" r="8"/><circle cx="360" cy="305" r="9"/><circle cx="445" cy="300" r="10"/></g>
+          <g stroke="#D8CDBA" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"><path d="M118 168l-60-30M120 176l-62 4M126 160l-50-48"/><path d="M95 400 40 420M110 404 60 440"/><path d="M702 150l60-26M706 160l66 4M700 140l50-40"/></g>
+          <g fill="#F5F2EA" opacity=".9"><rect x="72" y="156" width="46" height="9" rx="1"/><rect x="654" y="140" width="46" height="9" rx="1"/><rect x="98" y="388" width="40" height="9" rx="1"/><rect x="598" y="404" width="40" height="9" rx="1"/></g>
+          <path d="M610 360c30 20 50 40 70 78" stroke="#D8CDBA" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>
+          <g id="hsg"></g>
+        </svg>
+        <span class="mapnote">ILUSTRACIÓN 2D · MODELO 3D PENDIENTE</span>
+      </div>
+      <div class="panel rv">
+        <div class="ph"><div class="im" id="pi"></div></div>
+        <h3 id="pt"></h3><p id="pd"></p>
+        <div class="zl" id="zl" role="tablist"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sanctuaries" class="sec">
+  <div class="wrap">
+    <span class="eyebrow rv">Private Sanctuaries</span>
+    <h2 class="rv">Un lugar <em>propio</em></h2>
+    <div class="tabs rv" id="tabs"></div>
+    <div class="gal rv">
+      <div class="gimg"><div class="im" id="g1"></div></div>
+      <div class="gtx" id="gtx">
+        <h3 id="gn" style="font-size:clamp(34px,3.4vw,52px)"></h3>
+        <p id="gd" style="margin-top:16px;max-width:42ch"></p>
+        <div class="spec" id="gs"></div>
+        <div class="gnav"><button id="gp" aria-label="Anterior">←</button><button id="gx" aria-label="Siguiente">→</button><span id="gc"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="beyond" class="sec sand">
+  <div class="wrap">
+    <span class="eyebrow rv">Beyond the Island</span>
+    <h2 class="rv">Cuatro formas de <em>salir</em></h2>
+    <div class="ex rv" id="ex"></div>
+  </div>
+</section>
+<div id="pv" class="im" aria-hidden="true"></div>
+
+<section id="rhythm" aria-label="A different rhythm">
+  <div class="stick" id="stick">
+    <div id="rimgs"></div><div class="tint" id="tint"></div>
+    <div class="rt"><span class="eyebrow" style="color:var(--sd)">A Different Rhythm</span><div class="dots" id="dots"></div></div>
+    <div class="rc">
+      <div><svg class="clock" viewBox="0 0 120 60" aria-hidden="true"><path d="M6 56A54 54 0 0 1 114 56" fill="none" stroke="#F5F2EA" stroke-opacity=".5"/><circle id="sun" r="4" fill="#F5F2EA" cx="6" cy="56"/></svg><h2 id="rh"></h2></div>
+      <p id="rp"></p>
+    </div>
+  </div>
+</section>
+
+<section id="philosophy" class="sec dark">
+  <div class="wrap">
+    <span class="eyebrow rv">Our Philosophy</span>
+    <h2 class="rv">Construir <em>con</em> el lugar</h2>
+    <div class="phi">
+      <div id="pl"></div>
+      <div class="pimg rv" id="pim"></div>
+    </div>
+  </div>
+</section>
+
+<section id="escape" class="sec">
+  <div class="wrap fm">
+    <div class="rv">
+      <span class="eyebrow">Your Private Escape</span>
+      <h2>Cuéntanos cuándo <em>llegas</em></h2>
+      <span class="tide"></span>
+      <p class="lead">Responderemos en uno o dos días hábiles con disponibilidad y una propuesta a medida.</p>
+    </div>
+    <div class="rv">
+      <form id="f" novalidate>
+        <div class="f"><label for="a">Arrival date</label><input type="date" id="a" required><span class="er"></span></div>
+        <div class="f"><label for="d">Departure date</label><input type="date" id="d" required><span class="er"></span></div>
+        <div class="f"><label>Guests</label><div class="gs"><button type="button" id="gm" aria-label="Menos">−</button><output id="gv">2</output><button type="button" id="gpl" aria-label="Más">+</button></div><span class="er"></span></div>
+        <div class="f"><label for="t">Accommodation type</label><select id="t"><option>Ocean Villa</option><option>Beach Villa</option><option>Grand Residence</option><option>Undecided</option></select><span class="er"></span></div>
+        <div class="f"><label for="n">Full name</label><input id="n" autocomplete="name" required><span class="er"></span></div>
+        <div class="f"><label for="e">Email</label><input id="e" type="email" autocomplete="email" required><span class="er"></span></div>
+        <div class="f w"><label for="m">Additional message</label><textarea id="m" rows="3" maxlength="1000"></textarea><span class="er"></span></div>
+        <div class="sub"><button class="btn" id="sb" type="submit"><span>Send enquiry</span></button></div>
+      </form>
+      <div id="ok" role="status"><h3>Gracias, <em id="on"></em>.</h3><p class="lead" style="margin-top:16px">Recibimos tu consulta para <span id="od"></span>. Te escribiremos a <span id="oe"></span>. (Envío simulado en esta vista previa.)</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="fg">
+    <div><div class="logo">SOLÉRA</div><p style="margin-top:16px;font:italic 400 22px var(--serif)">A world apart. A place of your own.</p><p style="opacity:.6;margin-top:12px;font-size:13px">Private Island Resort · Maldives (marca ficticia)</p></div>
+    <div><h4>Explore</h4><ul><li><a href="#island">The Island</a></li><li><a href="#sanctuaries">Sanctuaries</a></li><li><a href="#beyond">Experiences</a></li><li><a href="#philosophy">Philosophy</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li>stay@solera.example</li><li>+960 000 0000</li><li>Malé, Maldives</li></ul></div>
+    <div><h4>Follow</h4><ul><li><a href="#">Instagram</a></li><li><a href="#">Pinterest</a></li><li><a href="#">Journal</a></li></ul></div>
+  </div>
+  <div class="legal"><span>© 2026 SOLÉRA. Proyecto de diseño, no es un resort real.</span><span>Privacy · Terms · Accessibility</span></div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+const U=(id,w=1600)=>`url(https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80)`;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const hasG=!!window.gsap&&!!window.ScrollTrigger,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(hasG&&!reduce){document.documentElement.classList.add('js');gsap.registerPlugin(ScrollTrigger)}
+
+/* header + menu */
+const hd=$('#hd');let ly=0;
+addEventListener('scroll',()=>{const y=scrollY;hd.classList.toggle('sc',y>80);hd.classList.toggle('hide',y>ly+6&&y>500&&!$('#menu').classList.contains('open'));if(y<ly-4)hd.classList.remove('hide');ly=y},{passive:true});
+const mn=$('#menu'),setM=o=>{mn.classList.toggle('open',o);$('#bg').setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
+$('#bg').onclick=()=>{setM(true);$('#mx').focus()};$('#mx').onclick=()=>{setM(false);$('#bg').focus()};
+$$('#menu a').forEach(a=>a.onclick=()=>setM(false));addEventListener('keydown',e=>{if(e.key==='Escape')setM(false)});
+
+/* hero intro */
+const cw=$('#cw');'SOLÉRA'.split('').forEach(c=>{const s=document.createElement('span');s.textContent=c;cw.appendChild(s)});
+if(hasG&&!reduce){
+ const tl=gsap.timeline();
+ tl.from('#cw span',{yPercent:110,duration:1.1,ease:'power3.out',stagger:.07})
+   .from('.curtain .tide',{scaleX:0,duration:.8,ease:'power2.out'},'-=.4')
+   .from('.curtain .t',{opacity:0,y:12,duration:.9},'-=.5')
+   .to('#cur',{yPercent:-100,duration:1.3,ease:'power3.inOut'},'+=.5')
+   .from('#hbg',{scale:1.14,duration:2.2,ease:'power2.out'},'<')
+   .from('.hc > *',{opacity:0,y:30,duration:1,stagger:.15},'-=.9');
+ gsap.to('#hbg',{yPercent:8,ease:'none',scrollTrigger:{trigger:'#arrival',scrub:true,start:'top top',end:'bottom top'}});
+ $$('.px').forEach(el=>{const s=+el.dataset.s;gsap.fromTo(el,{yPercent:-s},{yPercent:s,ease:'none',scrollTrigger:{trigger:el.parentElement,scrub:true}})});
+ $$('.pano,.sm').forEach(el=>gsap.from(el,{clipPath:'inset(0 100% 0 0)',duration:1.4,ease:'power3.inOut',scrollTrigger:{trigger:el,start:'top 80%'}}));
+ $$('.rv').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:1,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
+}else{$('#cur').style.display='none'}
+
+/* island */
+const Z=[
+ {n:'Ocean Villas',x:150,y:162,i:'1514282401047-d79a71a590e8',d:'Villas sobre pilotes en el borde oeste de la laguna, con terraza directa al agua y acceso por pasarela.'},
+ {n:'Beach Villas',x:300,y:420,i:'1573843981267-be1999ff37cd',d:'Casas bajas entre palmeras con jardín privado y playa propia. Silencio y sombra todo el día.'},
+ {n:'Grand Residences',x:590,y:205,i:'1520250497591-112f2f40a3f4',d:'Residencias de varios dormitorios con piscina y personal dedicado, pensadas para familias o grupos.'},
+ {n:'The Sanctuary',x:400,y:262,i:'1544161515-4ab6ce6db874',d:'Spa y espacio de bienestar en el corazón de la isla, rodeado de vegetación.'},
+ {n:'Dining Pavilion',x:495,y:365,i:'1414235077428-338989a2e8c0',d:'Pabellón abierto al mar con cocina de producto local y mesas bajo cielo abierto.'},
+ {n:'Private Marina',x:655,y:408,i:'1439066615861-d1af74d74000',d:'Embarcadero privado para salidas en lancha, snorkel y cenas en el agua.'}];
+const hsg=$('#hsg'),zl=$('#zl'),NS='http://www.w3.org/2000/svg';let zi=0;
+Z.forEach((z,k)=>{
+ const g=document.createElementNS(NS,'g');g.setAttribute('class','hs');g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',z.n);
+ const left=z.x>520;
+ g.innerHTML=`<circle class="ring" cx="${z.x}" cy="${z.y}" r="9"/><circle class="dot" cx="${z.x}" cy="${z.y}" r="5"/><text x="${left?z.x-16:z.x+16}" y="${z.y+4}" text-anchor="${left?'end':'start'}">${z.n.toUpperCase()}</text>`;
+ g.onclick=()=>pick(k);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(k)}};hsg.appendChild(g);
+ const b=document.createElement('button');b.textContent=z.n;b.onclick=()=>pick(k);zl.appendChild(b)});
+function pick(k){zi=k;$$('.hs').forEach((g,j)=>g.classList.toggle('on',j===k));$$('#zl button').forEach((b,j)=>b.classList.toggle('on',j===k));
+ const z=Z[k],pi=$('#pi');pi.style.opacity=0;setTimeout(()=>{pi.style.setProperty('--i',U(z.i,1000));pi.style.opacity=1},250);
+ $('#pt').textContent=z.n;$('#pd').textContent=z.d;
+ if(hasG&&!reduce)gsap.fromTo('#pt,#pd',{opacity:0,x:24},{opacity:1,x:0,duration:.7,ease:'power2.out'})}
+pick(0);
+addEventListener('keydown',e=>{if(document.activeElement.closest&&document.activeElement.closest('.map')){if(e.key==='ArrowRight')pick((zi+1)%6);if(e.key==='ArrowLeft')pick((zi+5)%6)}});
+
+/* sanctuaries */
+const S=[
+ {n:'Ocean Villas',d:'Sobre el agua, con suelo de vidrio en la sala y escalera directa a la laguna.',s:[['Capacity','2–3 guests'],['Size','Por confirmar'],['Includes','Terraza, piscina de inmersión, desayuno flotante']],im:['1514282401047-d79a71a590e8','1540541338287-41700207dee6','1559827260-dc66d52bef19']},
+ {n:'Beach Villas',d:'Frente a la arena, con jardín cerrado y ducha exterior entre palmeras.',s:[['Capacity','2–4 guests'],['Size','Por confirmar'],['Includes','Jardín privado, acceso a playa, bicicletas']],im:['1573843981267-be1999ff37cd','1506929562872-bb421503ef21','1519046904884-53103b34b206']},
+ {n:'Grand Residences',d:'La opción más amplia: varios dormitorios, piscina propia y mayordomo.',s:[['Capacity','6–8 guests'],['Size','Por confirmar'],['Includes','Piscina, cocina privada, embarcación']],im:['1520250497591-112f2f40a3f4','1540541338287-41700207dee6','1507525428034-b723cf961d3e']}];
+let si=0,gi=0;const tabs=$('#tabs');
+S.forEach((s,k)=>{const b=document.createElement('button');b.textContent=s.n;b.onclick=()=>{si=k;gi=0;gal()};tabs.appendChild(b)});
+function gal(){const s=S[si],g1=$('#g1');$$('#tabs button').forEach((b,j)=>b.classList.toggle('on',j===si));
+ g1.classList.add('out');$('#gtx').style.opacity=0;
+ setTimeout(()=>{g1.style.setProperty('--i',U(s.im[gi],1400));g1.classList.remove('out');$('#gn').textContent=s.n;$('#gd').textContent=s.d;
+  $('#gs').innerHTML=s.s.map(r=>`<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('');$('#gc').textContent=`${gi+1} / ${s.im.length}`;$('#gtx').style.opacity=1},350)}
+$('#gp').onclick=()=>{gi=(gi+S[si].im.length-1)%S[si].im.length;gal()};$('#gx').onclick=()=>{gi=(gi+1)%S[si].im.length;gal()};gal();
+
+/* beyond */
+const E=[['Ocean Discoveries','Snorkel en el arrecife, inmersiones guiadas y salidas al amanecer.','1544551763-46a013bb70d5'],['Culinary Journeys','Cenas en la arena, mesas sobre el agua y producto del día.','1414235077428-338989a2e8c0'],['Wellness Rituals','Masajes, yoga al aire libre y silencio entre palmeras.','1544161515-4ab6ce6db874'],['Private Adventures','Navegación privada, islotes desiertos y picnics a medida.','1439066615861-d1af74d74000']];
+const ex=$('#ex'),pv=$('#pv');
+E.forEach((e,k)=>{const a=document.createElement('a');a.href='#escape';a.innerHTML=`<span class="n">0${k+1}</span><h3>${e[0]}</h3><p>${e[1]}</p><div class="exm im" style="--i:${U(e[2],900)}"></div>`;
+ a.onmouseenter=()=>{pv.style.setProperty('--i',U(e[2],700));pv.classList.add('show')};a.onmouseleave=()=>pv.classList.remove('show');
+ a.onmousemove=ev=>{pv.style.left=ev.clientX+'px';pv.style.top=ev.clientY+'px'};ex.appendChild(a)});
+if(matchMedia('(max-width:900px)').matches)pv.remove();
+
+/* rhythm */
+const R=[['Morning','Luz fría sobre la laguna. Café en la terraza y el primer baño sin nadie.','1507525428034-b723cf961d3e','rgba(120,156,145,.28)'],['Afternoon','Sol alto, agua clara. Snorkel, siesta y almuerzo largo a la sombra.','1573843981267-be1999ff37cd','rgba(24,61,53,.12)'],['Golden Hour','El horizonte se vuelve cobre. La hora de la lancha y del primer vaso.','1506929562872-bb421503ef21','rgba(154,131,94,.38)'],['Night','Cena a la luz de las velas, estrellas sin ciudad y el sonido del arrecife.','1519046904884-53103b34b206','rgba(10,30,26,.7)']];
+const ri=$('#rimgs'),dots=$('#dots');let ci=-1;
+R.forEach((r,k)=>{const d=document.createElement('div');d.className='im';d.style.setProperty('--i',U(r[2],2000));ri.appendChild(d);
+ const b=document.createElement('button');b.textContent=r[0];b.onclick=()=>{const sec=$('#rhythm'),top=sec.offsetTop,range=sec.offsetHeight-innerHeight;scrollTo({top:top+range*(k+.5)/4})};dots.appendChild(b)});
+function setR(k){if(k===ci)return;ci=k;$$('#rimgs .im').forEach((d,j)=>d.classList.toggle('on',j===k));$$('#dots button').forEach((b,j)=>b.classList.toggle('on',j===k));
+ $('#tint').style.background=R[k][3];$('#rh').textContent=R[k][0];$('#rp').textContent=R[k][1]}
+function rScroll(){const sec=$('#rhythm'),range=sec.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,(scrollY-sec.offsetTop)/range));
+ setR(Math.min(3,Math.floor(p*4)));const a=Math.PI*(1-p),sun=$('#sun');sun.setAttribute('cx',60+54*Math.cos(a));sun.setAttribute('cy',56-54*Math.sin(a))}
+addEventListener('scroll',rScroll,{passive:true});addEventListener('resize',rScroll);rScroll();
+
+/* philosophy */
+const P=[['Arquitectura integrada','Construimos bajo y con materiales locales, siguiendo la línea de la palmera y no al revés.','1520250497591-112f2f40a3f4'],['Cuidado del mar','Guiamos cada salida con la idea de dejar el arrecife como estaba.','1544551763-46a013bb70d5'],['Cocina local','El menú parte de lo que se pesca y se cultiva cerca.','1414235077428-338989a2e8c0'],['Viajar con medida','Pocos huéspedes, estancias largas y experiencias pensadas para no abrumar el lugar.','1506929562872-bb421503ef21']];
+const pl=$('#pl'),pim=$('#pim');
+P.forEach((p,k)=>{const d=document.createElement('div');d.className='pr rv';d.innerHTML=`<h3>${p[0]}</h3><p>${p[1]}</p>`;pl.appendChild(d);
+ const im=document.createElement('div');im.className='im';im.style.setProperty('--i',U(p[2],1000));im.style.opacity=k?0:1;pim.appendChild(im);
+ if(hasG&&!reduce)ScrollTrigger.create({trigger:d,start:'top 60%',end:'bottom 60%',onToggle:s=>{if(s.isActive)$$('#pim .im').forEach((x,j)=>x.style.opacity=j===k?1:0)}});
+ else d.addEventListener('mouseenter',()=>$$('#pim .im').forEach((x,j)=>x.style.opacity=j===k?1:0))});
+
+/* form */
+const f=$('#f'),today=new Date().toISOString().slice(0,10);$('#a').min=today;$('#d').min=today;
+let gv=2;$('#gm').onclick=()=>{gv=Math.max(1,gv-1);$('#gv').textContent=gv};$('#gpl').onclick=()=>{gv=Math.min(12,gv+1);$('#gv').textContent=gv};
+function err(id,msg){const w=$('#'+id).closest('.f');w.classList.toggle('bad',!!msg);w.querySelector('.er').textContent=msg||'';return !msg}
+function val(){const a=$('#a').value,d=$('#d').value,n=$('#n').value.trim(),e=$('#e').value.trim();let ok=true;
+ ok=err('a',!a?'Elige la fecha de llegada.':a<today?'La fecha ya pasó.':'')&&ok;
+ ok=err('d',!d?'Elige la fecha de salida.':(a&&d<=a)?'La salida debe ser posterior a la llegada.':'')&&ok;
+ ok=err('n',n.length<2?'Escribe tu nombre completo.':'')&&ok;
+ ok=err('e',!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)?'Escribe un email válido, por ejemplo nombre@correo.com.':'')&&ok;return ok}
+['a','d','n','e'].forEach(id=>$('#'+id).addEventListener('blur',val));
+f.onsubmit=ev=>{ev.preventDefault();if(!val()){const b=$('.f.bad input');b&&b.focus();return}
+ const sb=$('#sb');sb.disabled=true;sb.firstChild.textContent='Enviando…';
+ setTimeout(()=>{f.style.display='none';$('#on').textContent=$('#n').value.split(' ')[0];$('#od').textContent=`${$('#a').value} – ${$('#d').value} (${gv} guests, ${$('#t').value})`;$('#oe').textContent=$('#e').value;$('#ok').style.display='block'},900)};
+</script>
+</body>
+</html>
